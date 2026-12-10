@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garland Local AI Engines — Which One Should You Use?</title>
+<!-- Garland Local AI Engines v1.3.0 — single file, no external requests except a local Ollama check you start yourself -->
+<style>
+:root{--navy:#14365d;--teal:#0f766e;--teal-dark:#0b5e57;--gold:#f5b301;--bg:#f4f6f8;--text:#1b2a3a;--muted:#5a6b7c;--border:#d8e0e8}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.55;color:var(--text);background:var(--bg)}
+.wrap{max-width:920px;margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+header{background:var(--navy);color:#fff;padding:22px 18px 18px}
+header .brand{font-size:15px;letter-spacing:2px;color:var(--gold);font-weight:bold}
+header h1{margin:8px 0 6px;font-size:26px;line-height:1.25}
+header h1 .version-badge{display:inline-block;background:var(--gold);color:var(--navy);font-weight:bold;border-radius:20px;padding:3px 12px;font-size:14px;vertical-align:middle;margin-left:8px}
+header p{margin:0;color:#c7d6e2}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-bottom:2px solid var(--teal);background:#fff}
+nav button{font-size:16px;font-weight:bold;padding:9px 14px;border:1px solid var(--border);background:#fff;border-radius:8px;cursor:pointer;color:var(--navy)}
+nav button.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+main{padding:16px 14px 24px}
+.page{display:none}
+.page.active{display:block}
+.card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px;margin:14px 0}
+.card h2{margin-top:0;color:var(--navy);font-size:22px}
+.card h3{color:var(--teal-dark);margin-bottom:6px}
+.hint{background:#fff8e1;border-left:5px solid var(--gold);padding:12px;border-radius:8px;margin:12px 0}
+.why{background:#e6f2f2;border-left:5px solid var(--teal);padding:12px;border-radius:8px;margin:12px 0}
+.errorbox{background:#fdf0f0;border-left:5px solid #b42318;padding:12px;border-radius:8px;margin:12px 0}
+.errorbox h2{color:#8a1f1f;margin-top:0}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{border:1px solid var(--border);padding:9px 7px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff}
+tr:nth-child(even){background:#f4f8f5}
+.tablewrap{overflow-x:auto}
+button.big,select,input{font-size:18px;padding:12px;border-radius:10px;border:2px solid var(--teal);width:100%;margin:8px 0;background:#fff;color:var(--text)}
+button.big{background:var(--teal);color:#fff;font-weight:bold;cursor:pointer;min-height:56px}
+button.big:hover{background:var(--teal-dark)}
+button.big.gold{background:var(--gold);color:var(--navy);border-color:#c79a00}
+button.big.gold:hover{background:#e0a800}
+button.big.ghost{background:#fff;color:var(--navy);border-color:var(--border)}
+button.big:disabled{background:var(--muted);border-color:var(--muted);cursor:default}
+label{font-weight:bold;display:block;margin-top:10px;color:var(--navy)}
+.result{background:var(--navy);color:#fff;border-radius:12px;padding:18px;margin:14px 0}
+.result h2{color:var(--gold);margin-top:0}
+.result code{color:#ffe9a8}
+.pill{display:inline-block;background:#e6f2f2;color:var(--navy);border-radius:20px;padding:4px 10px;font-size:15px;margin:3px 4px 3px 0}
+footer{padding:12px 16px;font-size:15px;color:var(--muted);border-top:1px solid var(--border);text-align:center}
+a{color:var(--teal-dark)}
+.engine{border:1px solid var(--border);border-radius:12px;padding:14px;margin:10px 0}
+.engine h3{margin:0 0 4px;color:var(--navy)}
+.muted{color:var(--muted);font-size:16px}
+code{background:#eef3f6;border-radius:4px;padding:1px 5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand">GARLAND &bull; AUSTRALIA</div>
+<h1>Local AI Engines — Which One Should You Use?<span class="version-badge">v1.3.0</span></h1>
+<p>Every local AI engine, explained in plain words. Pick the right one for your computer, your users, and your job.</p>
+</header>
+<nav id="nav">
+<button type="button" data-page="home" class="active">Home</button>
+<button type="button" data-page="stack">The 5 layers</button>
+<button type="button" data-page="engines">Engines</button>
+<button type="button" data-page="compare">Compare</button>
+<button type="button" data-page="chooser">Chooser</button>
+<button type="button" data-page="setup">My setup</button>
+<button type="button" data-page="cases">Use cases</button>
+<button type="button" data-page="help">Help</button>
+</nav>
+<main>
+<section class="page active" id="home">
+<div class="card">
+<h2>Start here — the short answer</h2>
+<p>There are two families, not twelve competitors. Most desktop tools are the same engine underneath, dressed up differently. The real choice is: <strong>one person on one computer, or many people on a server?</strong></p>
+<div class="why"><strong>One person, one computer:</strong> Ollama or LM Studio. They are the easiest way to get a model running today.</div>
+<div class="why"><strong>Many people, one server:</strong> vLLM or SGLang. They are built for many requests at once, with batching that desktop tools do not have.</div>
+<div class="why"><strong>Apple Silicon Mac:</strong> MLX LM, or LM Studio. They are built for the Mac's shared memory.</div>
+<div class="why"><strong>Odd hardware, or CPU only:</strong> llama.cpp. It runs where almost nothing else will.</div>
+<p><span class="pill">Desktop</span><span class="pill">Production</span><span class="pill">GPU</span><span class="pill">CPU</span><span class="pill">Apple Silicon</span><span class="pill">Multi-GPU</span></p>
+<button type="button" class="big" id="homeChooserBtn">Find my engine — 30 seconds</button>
+<button type="button" class="big gold" id="homeCompareBtn">See the comparison table</button>
+<button type="button" class="big" id="homeSetupBtn">Check my setup — is Ollama running?</button>
+</div>
+<div class="card">
+<h2>What this guide does</h2>
+<p>It explains the 5 layers of the LLM inference stack, each engine in plain words, a comparison table, a hardware chooser, and 5 common use cases. It does not run a model itself. It does not include any model files. You need your own computer, your own model, and the engine you choose.</p>
+<div class="hint"><strong>Honest note:</strong> Speed numbers you see online are usually the project's own numbers, on their hardware, with their model. For one person, the speed difference between desktop tools is small. For many users, the architecture matters far more than the brand name.</div>
+</div>
+</section>
+
+<section class="page" id="stack">
+<div class="card">
+<h2>The 5 layers of the LLM inference stack</h2>
+<p>Think of it like a kitchen. Each layer does one job, and a slow layer slows the whole meal.</p>
+<h3>Layer 1 — Model weights</h3>
+<p>The trained model itself. The file format matters: <strong>GGUF</strong> is the small, split-up format made for local running, often quantised to 4-bit or 8-bit so it fits in less memory. <strong>Safetensors</strong> is the full-precision format used by servers. A smaller, quantised model is faster and fits on less hardware, but it can lose a little quality.</p>
+<h3>Layer 2 — The inference engine</h3>
+<p>The software that loads the weights and turns prompts into tokens, one token at a time. This is llama.cpp, vLLM, SGLang, TensorRT-LLM, ExLlamaV3, MLX LM, and the rest. The engine decides the speed, the memory use, and the hardware it can use.</p>
+<h3>Layer 3 — Batching and memory</h3>
+<p>How the engine handles many requests at once, and how it stores the working memory (the KV cache). Desktop engines mostly handle one request at a time. Server engines use <strong>continuous batching</strong> and <strong>PagedAttention</strong> to pack many requests together without wasting memory. That is the big difference in production.</p>
+<h3>Layer 4 — The API and server</h3>
+<p>How other programs talk to the engine. Most engines offer an OpenAI-compatible endpoint, so tools like Open WebUI, Continue, and Aider can use them without a special plug-in. Ollama listens on port 11434. LM Studio listens on port 1234.</p>
+<h3>Layer 5 — The app on top</h3>
+<p>The chat window, the coding assistant, the agent, or the website the user actually sees. This layer does not make the model faster. It makes it usable.</p>
+<button type="button" class="big" id="stackEnginesBtn">Meet the engines</button>
+</div>
+</section>
+
+<section class="page" id="engines">
+<div class="card"><h2>Every engine, in plain words</h2><p>Original explanations. No model files are included here.</p></div>
+<div id="engineList"></div>
+<div class="card"><div class="hint"><strong>FreeToken and Colibrì:</strong> newer, smaller projects in this space. They are worth watching, but they are not yet the safe default for most people. Start with the proven engines above, and check the project's own docs before you depend on a newer one.</div></div>
+</section>
+
+<section class="page" id="compare">
+<div class="card">
+<h2>Comparison table</h2>
+<p>Use this to narrow it down, then use the Chooser to decide. "Best for" is the honest use, not a claim that one engine beats all the others at everything.</p>
+<div class="tablewrap"><table>
+<tr><th>Engine</th><th>What it is</th><th>Best for</th><th>Hardware</th><th>Format</th></tr>
+<tr><td><strong>llama.cpp</strong></td><td>The reference engine, in C/C++</td><td>Odd hardware, CPU only, full control</td><td>CPU / CUDA / ROCm / Vulkan / Metal</td><td>GGUF</td></tr>
+<tr><td><strong>Ollama</strong></td><td>Easy wrapper over llama.cpp</td><td>One person, working in 5 minutes</td><td>NVIDIA / AMD / Apple / CPU</td><td>GGUF, MLX on Mac</td></tr>
+<tr><td><strong>LM Studio</strong></td><td>Desktop app with a model browser</td><td>One person who wants a GUI</td><td>NVIDIA / AMD / Apple / Vulkan</td><td>GGUF, MLX</td></tr>
+<tr><td><strong>vLLM</strong></td><td>High-throughput GPU server</td><td>Serving many users at once</td><td>NVIDIA / AMD, Linux</td><td>Safetensors, FP8, GGUF (limited)</td></tr>
+<tr><td><strong>SGLang</strong></td><td>Server tuned for agents and shared prompts</td><td>RAG, agents, shared prefixes</td><td>NVIDIA / AMD, Linux</td><td>Safetensors</td></tr>
+<tr><td><strong>TensorRT-LLM</strong></td><td>NVIDIA's optimised engine</td><td>Maximum NVIDIA GPU speed</td><td>NVIDIA GPU, Linux</td><td>Safetensors</td></tr>
+<tr><td><strong>ExLlamaV3</strong></td><td>Fast consumer-GPU inference</td><td>One fast GPU, larger models</td><td>Consumer NVIDIA GPU</td><td>ExLlama format / GGUF tools</td></tr>
+<tr><td><strong>MLX LM</strong></td><td>Apple Silicon engine</td><td>Mac, shared memory</td><td>Apple Silicon</td><td>MLX</td></tr>
+<tr><td><strong>MLC LLM</strong></td><td>Compiler that runs models on many devices</td><td>Phones, laptops, many devices</td><td>GPU / CPU / mobile</td><td>MLC-compiled</td></tr>
+<tr><td><strong>KTransformers</strong></td><td>Large models on one GPU, with offloading</td><td>Big model, one GPU, some CPU help</td><td>NVIDIA GPU + CPU RAM</td><td>Safetensors</td></tr>
+<tr><td><strong>FreeToken / Colibrì</strong></td><td>Newer, smaller projects</td><td>Watch and test, not the default yet</td><td>Varies — check the project</td><td>Varies</td></tr>
+</table></div>
+<p><strong>Key idea:</strong> Ollama, LM Studio, and Jan all sit on top of llama.cpp. Picking between them is a user-interface decision. Picking between Ollama and vLLM is an architecture decision.</p>
+<button type="button" class="big" id="compareChooserBtn">Use the Chooser to decide</button>
+</div>
+</section>
+
+<section class="page" id="chooser">
+<div class="card">
+<h2>Which engine for my hardware?</h2>
+<p>Answer three questions. The chooser gives you one main pick and one backup.</p>
+<label for="hardware">Your hardware</label>
+<select id="hardware">
+<option value="mac">Apple Silicon Mac (M1 / M2 / M3 / M4)</option>
+<option value="nvidia">Windows / Linux PC with an NVIDIA GPU</option>
+<option value="amd">Windows / Linux PC with an AMD GPU</option>
+<option value="cpu">CPU only, no good GPU</option>
+<option value="server">Server / multi-GPU, Linux</option>
+</select>
+<label for="users">How many people will use it at once?</label>
+<select id="users">
+<option value="one">Just me</option>
+<option value="few">A small team (2–10 people)</option>
+<option value="many">Many people / public service</option>
+</select>
+<label for="skill">How much setup do you want?</label>
+<select id="skill">
+<option value="easy">As easy as possible</option>
+<option value="control">I want full control</option>
+<option value="speed">I want maximum speed, setup is fine</option>
+</select>
+<button type="button" class="big" id="findEngineBtn">Find my engine</button>
+<button type="button" class="big ghost" id="resetChooserBtn">Reset my answers</button>
+<div id="chooserResult"></div>
+</div>
+</section>
+
+<section class="page" id="setup">
+<div class="card">
+<h2>My setup — is Ollama running on this computer?</h2>
+<p>This page checks <strong>your own computer, live</strong>. It tries to reach Ollama on <code>http://localhost:11434</code> — nothing leaves your computer, and nothing is faked. If Ollama is not running, it will say so plainly.</p>
+<button type="button" class="big" id="checkSetupBtn">Check my setup</button>
+<div id="setupResult"></div>
+</div>
+<div class="card">
+<h2>Your hardware, as this browser reports it</h2>
+<p>These are real values from your browser, where your browser shares them. Nothing here is made up.</p>
+<div id="hardwareResult"><p>Tap "Check my setup" to read your hardware.</p></div>
+<button type="button" class="big gold" id="detectHardwareBtn">Read my hardware</button>
+</div>
+<div class="card">
+<h2>How to get Ollama running</h2>
+<p>1. Install Ollama from <strong>ollama.com</strong> on your own computer.<br>
+2. Start it — it normally listens on <code>http://localhost:11434</code>.<br>
+3. Pull a model, for example: <code>ollama pull llama3.2</code><br>
+4. Come back here and tap "Check my setup". Your real models will be listed above.</p>
+<div class="hint"><strong>Note:</strong> This page only talks to Ollama on your own computer. It does not send anything to Garland, to any website, or to any other server.</div>
+</div>
+</section>
+
+<section class="page" id="cases">
+<div class="card"><h2>5 common use cases</h2></div>
+<div class="card"><h3>1. Chat on your own laptop, privately</h3><p><strong>Pick:</strong> Ollama, or LM Studio if you want a GUI. One command, one model, no account, no data leaving your computer. Use a small 7–8B model to start.</p></div>
+<div class="card"><h3>2. Coding assistant on your desktop</h3><p><strong>Pick:</strong> Ollama with Continue or Aider, or LM Studio's local server. Keep the context window in mind — Ollama's default can be small, so set it higher for long files.</p></div>
+<div class="card"><h3>3. A team chatbot, on one server</h3><p><strong>Pick:</strong> vLLM. One server, many users, continuous batching. This is where a desktop tool would struggle, and a server engine earns its place.</p></div>
+<div class="card"><h3>4. RAG or an agent that reuses the same prompts</h3><p><strong>Pick:</strong> SGLang. It is tuned for shared prompt prefixes, so repeated system prompts and retrieved documents cost less.</p></div>
+<div class="card"><h3>5. A big model on one GPU, or on a Mac</h3><p><strong>Pick:</strong> KTransformers for a big model on one NVIDIA GPU with CPU offloading, or MLX LM on a Mac with lots of shared memory. Check the model's memory need first — a model that does not fit will be slow or will fail.</p></div>
+<div class="card"><div class="hint"><strong>Model splitting:</strong> a model can be split across GPUs, or partly offloaded to CPU RAM. Splitting helps it fit, but it is slower than keeping it all on fast GPU memory. Fit first, speed second.</div></div>
+</section>
+
+<section class="page" id="help">
+<div class="card">
+<h2>Help — how to use this guide</h2>
+<p>Tap a tab at the top: Home, The 5 layers, Engines, Compare, Chooser, My setup, Use cases, Help. On the Chooser, answer the three questions and tap "Find my engine". On My setup, tap "Check my setup" to see if Ollama is running on your own computer, and what models you really have.</p>
+<h3>Why Garland</h3>
+<p>Offline guide, one-off price, no subscription, no account, simple plain words, editable, yours to keep. This guide does <strong>not</strong> claim Garland beats Ollama, vLLM, SGLang, or any other engine on speed or scale. Those are far bigger systems, built by far bigger teams. Garland wins on being small, simple, readable, cheap, and yours.</p>
+<h3>Honest limits</h3>
+<p>This guide explains engines. It does not include any model files. To run a model for real, use the My setup page to check your own Ollama server, or install the engine you choose on your own hardware. Speed depends on your hardware, your model, and your settings. Always check the engine's own docs before you install it.</p>
+<p>If you are in danger, call <strong>000</strong> in Australia. For mental health support, Lifeline <strong>13 11 14</strong>, Beyond Blue <strong>1300 22 4636</strong>. This app does not make a real call.</p>
+<button type="button" class="big" id="helpHomeBtn">&larr; Back to Home</button>
+</div>
+</section>
+</main>
+<footer>Garland Local AI Engines v1.3.0 &bull; US$49 one-off &bull; Bring your own Ollama model</footer>
+</div>
+<script>
+var engines=[
+{name:"llama.cpp",tag:"The engine everything else is built on",text:"A fast C/C++ engine that runs GGUF models on almost anything — CPU, NVIDIA, AMD, Apple, even odd hardware. It is the most flexible, and the most hands-on. Use it when you want every switch, or when nothing else runs on your hardware."},
+{name:"Ollama",tag:"The five-minute local model",text:"A friendly wrapper over llama.cpp. One install, one command to pull a model, and an OpenAI-compatible server on port 11434. The widest choice of chat apps and coding tools. Best first step for most people."},
+{name:"LM Studio",tag:"The desktop app with a model browser",text:"A polished GUI for finding, loading, and chatting with local models, with a local server on port 1234. Closed source, but free. Best if you want to point, click, and see what you are doing."},
+{name:"vLLM",tag:"Built for many users at once",text:"A Python server engine for NVIDIA and AMD GPUs on Linux. Continuous batching and PagedAttention let it serve many requests at once without wasting memory. Best when you are serving a team or the public."},
+{name:"SGLang",tag:"Built for agents and shared prompts",text:"A server engine tuned for agents, RAG, and work that reuses the same prompt beginnings. If many requests share a system prompt or retrieved text, SGLang can reuse that work instead of redoing it."},
+{name:"TensorRT-LLM",tag:"NVIDIA's fastest, with the most setup",text:"NVIDIA's optimised engine for NVIDIA GPUs. It can be the fastest on NVIDIA hardware, but it takes more setup and tuning than Ollama or vLLM. Best when maximum NVIDIA speed is the job."},
+{name:"ExLlamaV3",tag:"Fast on one consumer GPU",text:"A focused inference library for running larger models quickly on a single consumer GPU. Best when you have one good gaming GPU and want a large model to run well on it."},
+{name:"MLX LM",tag:"Made for Apple Silicon",text:"Built for the Mac's shared memory, where the CPU and GPU share the same memory. A large model can use memory that would be split on a normal PC. Best on a Mac, especially with lots of memory."},
+{name:"MLC LLM",tag:"One model, many devices",text:"A compiler that turns a model into a version that runs on phones, laptops, and many different GPUs and CPUs. Best when you need the same model on many different devices."},
+{name:"KTransformers",tag:"A big model on one GPU",text:"Runs a large model on one GPU by offloading part of it to CPU memory. It fits models that would not fit on the GPU alone, at the cost of some speed. Best for a big model on a single card."},
+{name:"FreeToken",tag:"Newer, smaller — watch and test",text:"A newer project in this space. It may suit a narrow job, but it is not yet the safe default for most people. Check its docs, its licence, and its recent activity before you depend on it."},
+{name:"Colibrì",tag:"Newer, smaller — watch and test",text:"A newer project in this space. Same advice as FreeToken: interesting to test, not yet the default. Start with a proven engine, then test a newer one side by side if you like."}
+];
+function esc(s){
+  return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function formatSize(bytes){
+  if(typeof bytes!=="number"||!(bytes>0)) return "size not reported";
+  if(bytes>=1073741824) return (bytes/1073741824).toFixed(1)+" GB";
+  return Math.round(bytes/1048576)+" MB";
+}
+var list=document.getElementById("engineList");
+engines.forEach(function(e){
+  var d=document.createElement("div"); d.className="card engine";
+  var h=document.createElement("h3"); h.textContent=e.name; d.appendChild(h);
+  var t=document.createElement("p"); var b=document.createElement("strong"); b.textContent=e.tag; t.appendChild(b); d.appendChild(t);
+  var p=document.createElement("p"); p.textContent=e.text; d.appendChild(p);
+  list.appendChild(d);
+});
+function showPage(id){
+  document.querySelectorAll(".page").forEach(function(p){p.classList.toggle("active",p.id===id)});
+  document.querySelectorAll("#nav button").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-page")===id)});
+  try{ document.documentElement.scrollTop=0; document.body.scrollTop=0; }catch(e){}
+}
+document.querySelectorAll("#nav button").forEach(function(b){b.addEventListener("click",function(){showPage(b.getAttribute("data-page"))})});
+document.getElementById("homeChooserBtn").addEventListener("click",function(){showPage("chooser")});
+document.getElementById("homeCompareBtn").addEventListener("click",function(){showPage("compare")});
+document.getElementById("homeSetupBtn").addEventListener("click",function(){showPage("setup")});
+document.getElementById("stackEnginesBtn").addEventListener("click",function(){showPage("engines")});
+document.getElementById("compareChooserBtn").addEventListener("click",function(){showPage("chooser")});
+document.getElementById("helpHomeBtn").addEventListener("click",function(){showPage("home")});
+
+function checkedAt(){
+  try{ return new Date().toLocaleTimeString(); }catch(e){ return ""; }
+}
+async function checkSetup(){
+  var box=document.getElementById("setupResult");
+  var btn=document.getElementById("checkSetupBtn");
+  btn.disabled=true; btn.textContent="Checking…";
+  box.innerHTML='<div class="hint">Checking <code>http://localhost:11434/api/tags</code> on your own computer…</div>';
+  detectHardware();
+  var controller=new AbortController();
+  var timer=setTimeout(function(){controller.abort()},4000);
+  try{
+    var res=await fetch("http://localhost:11434/api/tags",{signal:controller.signal});
+    clearTimeout(timer);
+    if(!res.ok){ throw new Error("Ollama answered with HTTP "+res.status); }
+    var data;
+    try{ data=await res.json(); }
+    catch(parseErr){
+      box.innerHTML='<div class="errorbox"><h2>Ollama answered, but its reply was not understood</h2><p>Ollama answered at <code>http://localhost:11434</code>, but the reply was not a model list. Check that Ollama is up to date and listening on port 11434, then tap "Check my setup" again.</p><p class="muted">Checked at '+esc(checkedAt())+'</p></div>';
+      btn.disabled=false; btn.textContent="Check my setup";
+      return;
+    }
+    var models=(data && Array.isArray(data.models)) ? data.models : [];
+    if(models.length===0){
+      box.innerHTML='<div class="result"><h2>Ollama is running — no models yet</h2><p>Ollama answered at <code>http://localhost:11434</code>, but no models are installed on this computer yet.</p><p>Pull one, for example: <code>ollama pull llama3.2</code> — then tap "Check my setup" again.</p><p class="muted" style="color:#c7d6e2">Checked at '+esc(checkedAt())+'</p></div>';
+    } else {
+      var names=models.map(function(m){
+        var nm=(m && typeof m.name==="string") ? m.name : "unnamed model";
+        return "<li>"+esc(nm)+" — "+esc(formatSize(m.size))+"</li>";
+      }).join("");
+      var first=(models[0] && typeof models[0].name==="string") ? models[0].name : "llama3.2";
+      box.innerHTML='<div class="result"><h2>Ollama is running — '+models.length+' model'+(models.length===1?"":"s")+' found</h2><p>These are the real models on <strong>your</strong> computer:</p><ul>'+names+'</ul><p>Next step: run one with <code>ollama run '+esc(first)+'</code>, or point any OpenAI-compatible app at <code>http://localhost:11434</code>.</p><p class="muted" style="color:#c7d6e2">Checked at '+esc(checkedAt())+'</p></div>';
+    }
+  }catch(err){
+    clearTimeout(timer);
+    var msg="Ollama is not running on this computer.";
+    if(err && err.name==="AbortError"){ msg="Ollama did not answer within 4 seconds at http://localhost:11434."; }
+    else if(err && typeof err.message==="string" && err.message.indexOf("HTTP ")!==-1){ msg="Ollama answered, but with an error: "+err.message+"."; }
+    box.innerHTML='<div class="errorbox"><h2>Not running — nothing faked</h2><p><strong>'+esc(msg)+'</strong></p><p><code>http://localhost:11434</code> did not answer. Install Ollama from <strong>ollama.com</strong>, start it, pull a model (for example <code>ollama pull llama3.2</code>), then tap "Check my setup" again.</p><p>If Ollama is running but this page still cannot reach it, check that Ollama is listening on port 11434 and that your browser can reach localhost.</p><p class="muted">Checked at '+esc(checkedAt())+'</p></div>';
+  }
+  btn.disabled=false; btn.textContent="Check my setup";
+}
+document.getElementById("checkSetupBtn").addEventListener("click",checkSetup);
+function detectHardware(){
+  var box=document.getElementById("hardwareResult");
+  var cores=(typeof navigator.hardwareConcurrency==="number")?navigator.hardwareConcurrency+" CPU threads (cores reported by your browser)":"Not reported by this browser";
+  var mem=(typeof navigator.deviceMemory==="number")?navigator.deviceMemory+" GB (approximate device memory reported by your browser)":"Not reported by this browser";
+  var platform=navigator.platform||"Not reported";
+  var ua=navigator.userAgent||"Not reported";
+  var screenInfo=(window.screen?window.screen.width+" × "+window.screen.height+" px screen":"Screen size not reported");
+  box.innerHTML="<p><strong>CPU:</strong> "+esc(cores)+"<br><strong>Memory:</strong> "+esc(mem)+"<br><strong>Platform:</strong> "+esc(platform)+"<br><strong>Screen:</strong> "+esc(screenInfo)+"</p><p class='muted'>Browser: "+esc(ua)+"</p><p>These values come from your browser on this device. A browser does not report your GPU model, so no GPU is listed here — that is honest, not missing data.</p>";
+}
+document.getElementById("detectHardwareBtn").addEventListener("click",detectHardware);
+
+function chooseEngine(){
+  var h=document.getElementById("hardware").value;
+  var u=document.getElementById("users").value;
+  var s=document.getElementById("skill").value;
+  var main="",why="",backup="",note="";
+  if(u==="many"){
+    main="vLLM";
+    why="Many users at once need continuous batching and PagedAttention. A desktop tool is the wrong shape for this, not just slower.";
+    backup="SGLang — especially if you do RAG or agents with shared prompts.";
+    if(h==="mac"||h==="cpu"){
+      note="Heads-up: vLLM needs a Linux server with GPUs. On this hardware you would need a separate server — a Mac or a CPU-only computer cannot run vLLM itself.";
+    }
+  }
+  else if(u==="few"){
+    if(h==="server"||h==="nvidia"||h==="amd"){
+      main="vLLM";
+      why="A small team is already a serving job. vLLM handles a few people at once far better than a desktop tool.";
+      backup="SGLang — if your work reuses prompts, or Ollama for one person at a time.";
+    } else if(h==="mac"){
+      main="LM Studio";
+      why="A small team on one Mac is best served by LM Studio's local server: it is the easiest way to share one model with a few people from a Mac.";
+      backup="Ollama — run its server mode and share the same port 11434 with your team.";
+    } else {
+      main="Ollama";
+      why="A small team on CPU-only hardware has no GPU server option. Ollama's server mode can share one small model with a few people, slowly — keep the model small.";
+      backup="llama.cpp server — same idea, with more switches to tune.";
+    }
+  }
+  else if(h==="mac"){main="MLX LM";why="Apple Silicon shares memory between CPU and GPU, and MLX LM is built for that. It lets a Mac use its memory well.";backup="LM Studio — easier GUI, also good on a Mac.";}
+  else if(h==="cpu"){main="llama.cpp";why="CPU only is llama.cpp's home ground. It runs where almost nothing else will, with a small quantised GGUF model.";backup="Ollama — easier, still uses llama.cpp underneath.";}
+  else if(h==="server"){main="vLLM";why="A server with multiple GPUs is a serving job. vLLM is built for it, with batching across GPUs.";backup="SGLang — if your work reuses prompts, or TensorRT-LLM for maximum NVIDIA speed.";}
+  else if(s==="control"){main="llama.cpp";why="You want every switch. llama.cpp gives you full control, and it is the engine the others are built on.";backup="Ollama — same engine, easier, when you just want it to work.";}
+  else if(s==="speed"){main="TensorRT-LLM";why="Maximum speed on NVIDIA takes tuning. TensorRT-LLM is NVIDIA's optimised path, if you are willing to set it up.";backup="vLLM — fast, and easier to run than TensorRT-LLM.";}
+  else {main="Ollama";why="One person, easy setup: Ollama is the five-minute start. One command, one model, and an OpenAI-compatible server.";backup="LM Studio — if you prefer a GUI and a model browser.";}
+  var noteHtml=note?'<p><strong>'+esc(note)+'</strong></p>':"";
+  document.getElementById("chooserResult").innerHTML='<div class="result"><h2>Your pick: '+esc(main)+'</h2><p>'+esc(why)+'</p><p><strong>Backup:</strong> '+esc(backup)+'</p>'+noteHtml+'<p>Next step: check '+esc(main)+' on its own website, check your hardware and memory, then install it and try a small model first.</p></div>';
+}
+document.getElementById("findEngineBtn").addEventListener("click",chooseEngine);
+document.getElementById("resetChooserBtn").addEventListener("click",function(){
+  document.getElementById("hardware").selectedIndex=0;
+  document.getElementById("users").selectedIndex=0;
+  document.getElementById("skill").selectedIndex=0;
+  document.getElementById("chooserResult").innerHTML="";
+});
+</script>
+</body>
+</html>
