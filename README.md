@@ -1,7 +1,22 @@
-# Garland Local AI Engines — Which One Should You Use?
+# Xgo Local AI Engines — Which One Should You Use?
 
-**Price: US$49 one-off — By Joel Garland — Garland AI**
-**Version: 1.3.0 — December 2026**
+**Price: US$49 one-off — By Joel Garland — Xgo AI**
+**Version: 1.3.2 — December 2026**
+
+## What's new in v1.3.2 (Dec 2026)
+
+- New: **Google Gemini (hosted) covered** — Gemini is not a local
+  engine, but it is now listed in the Engines list and the comparison
+  table so buyers can compare the hosted option with the local ones.
+  `API.md` documents the correct Gemini API (`generateContent`,
+  `gemini-3.8-flash`, base `https://generativelanguage.googleapis.com/v1beta`),
+  and `config.example.json` has a `gemini` block with an empty
+  placeholder key only. Live use needs the buyer's own
+  `GEMINI_API_KEY` from Google AI Studio. The guide itself still
+  works offline and makes no connection to Google.
+- Gemini 3 update: default model now `gemini-3.8-flash`, pro option
+  `gemini-3-pro` — see `API.md` for the Gemini 3 models, context
+  and pricing.
 
 ## What's new in v1.3.0 (Dec 2026)
 
@@ -63,6 +78,34 @@ Ollama, LM Studio, and Jan all sit on top of llama.cpp. Picking between
 them is a user-interface decision. Picking between Ollama and vLLM is an
 architecture decision.
 
+## Google Gemini — the hosted option (v1.3.2)
+
+Gemini is Google's hosted model — it runs on Google's servers, not on
+your computer, so it is **not** a local engine. It is included in this
+guide so you can compare it honestly with the local engines.
+
+What Gemini can do: multimodal text and image understanding, long
+context, and fast replies (`gemini-3.8-flash`; pro option `gemini-3-pro`).
+What this guide does
+with it: it explains where Gemini fits — use it when you want a big
+hosted model and are happy to send your prompts to Google with your
+own API key from Google AI Studio, through the `generateContent`
+endpoint at `https://generativelanguage.googleapis.com/v1beta`.
+Full details are in `API.md`; the example settings are in
+`config.example.json` under `gemini` (empty placeholder key only).
+
+**Gemini 3 models (Dec 2026):** default `gemini-3.8-flash` — 1,048,576-token context, 64,000-token output, multimodal text/image/audio/video input, $0.75/$3.75 per 1M tokens intro, rising to $1.50/$7.50 after 31 Dec 2026. Pro option `gemini-3-pro` — $1.25/$5.00 per 1M tokens, 2M-token context for paid customers. Gemini 3 Flash Preview — $0.50/$3.00 per 1M tokens, 1M-token context.
+
+No Gemini 5 exists as of Dec 2026 — latest is Gemini 3.8 Flash / Gemini 3 Pro. Updated Dec 2026.
+
+Honest limits: this guide does **not** beat Gemini on raw capability,
+model size, or scale. Gemini is a far bigger system. Xgo wins on
+being small, simple, readable, and yours — an offline guide, a
+one-off price, no subscription — and on telling you plainly which
+option is local and which is hosted. Live Gemini answers cost
+whatever Google charges under your account, and they need the
+internet; everything else in this guide works offline.
+
 ## How to use it
 
 1. Unzip the pack and open `local-ai-engines.html` in a browser.
@@ -83,9 +126,9 @@ No setup, no account, no key. It works offline.
   server, includes no fake models, and reports no fake
   tokens-per-second. You need your own hardware, your own model, and
   the engine you choose.
-- It does **not** claim Garland beats Ollama, vLLM, SGLang, TensorRT-LLM,
-  or any other engine on speed or scale. Those are far bigger systems,
-  built by far bigger teams. Garland wins on being small, simple,
+- It does **not** claim Xgo beats Ollama, vLLM, SGLang, TensorRT-LLM,
+  Google Gemini, or any other engine on speed or scale. Those are far bigger systems,
+  built by far bigger teams. Xgo wins on being small, simple,
   readable, cheap, and yours.
 - Speed numbers online are usually the project's own numbers, on their
   hardware, with their model. For one person, the speed difference
@@ -101,7 +144,8 @@ No setup, no account, no key. It works offline.
 
 - `local-ai-engines.html` — the guide / chooser app (single file)
 - `README.md` — this file
-- `API.md` — the correct APIs for going live with a local engine
+- `API.md` — the correct APIs for going live with a local engine,
+  plus Google Gemini (hosted) in v1.3.2
 - `config.example.json` — example settings only. Copy it to
   `config.json` and edit it. **No real keys in it.**
 
@@ -112,7 +156,7 @@ No setup, no account, no key. It works offline.
   the engine they choose — installed from that engine's own website,
   following its own docs.
 
-## How Garland compares — honestly
+## How Xgo compares — honestly
 
 - **Simple:** one file a buyer can read, open, and use. No install,
   no hidden service, no 100-file setup.
@@ -124,10 +168,13 @@ No setup, no account, no key. It works offline.
 We do **not** claim to outperform Ollama, vLLM, SGLang, or any big
 platform on capability, speed, or scale.
 
-## Future-proofing (v1.3.0 — Dec 2026)
+## Future-proofing (v1.3.2 — Dec 2026)
 
-- **Version:** 1.3.0. The version is in this README and in a comment
-  at the top of the HTML file. v1.3.0 restyles the app in the navy /
+- **Version:** 1.3.2. The version is in this README and in a comment
+  at the top of the HTML file. v1.3.2 adds the Google Gemini hosted
+  option to the Engines list, the comparison table, and API.md, with
+  a `gemini` block in `config.example.json` (empty placeholder key
+  only). v1.3.0 restyles the app in the navy /
   teal / gold theme, fixes the Chooser for small teams, and hardens
   the My setup page (escaped model names, GB sizes, a separate
   message for an unreadable Ollama reply, and a check time); the UI

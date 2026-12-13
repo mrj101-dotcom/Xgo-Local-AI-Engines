@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Garland Local AI Engines — Which One Should You Use?</title>
-<!-- Garland Local AI Engines v1.3.0 — single file, no external requests except a local Ollama check you start yourself -->
+<title>Xgo Local AI Engines — Which One Should You Use?</title>
+<!-- Xgo Local AI Engines v1.3.2 — single file, no external requests except a local Ollama check you start yourself -->
 <style>
 :root{--navy:#14365d;--teal:#0f766e;--teal-dark:#0b5e57;--gold:#f5b301;--bg:#f4f6f8;--text:#1b2a3a;--muted:#5a6b7c;--border:#d8e0e8}
 *{box-sizing:border-box}
@@ -56,8 +56,8 @@ code{background:#eef3f6;border-radius:4px;padding:1px 5px}
 <body>
 <div class="wrap">
 <header>
-<div class="brand">GARLAND &bull; AUSTRALIA</div>
-<h1>Local AI Engines — Which One Should You Use?<span class="version-badge">v1.3.0</span></h1>
+<div class="brand">XGO &bull; AUSTRALIA</div>
+<h1>Local AI Engines — Which One Should You Use?<span class="version-badge">v1.3.2</span></h1>
 <p>Every local AI engine, explained in plain words. Pick the right one for your computer, your users, and your job.</p>
 </header>
 <nav id="nav">
@@ -132,6 +132,7 @@ code{background:#eef3f6;border-radius:4px;padding:1px 5px}
 <tr><td><strong>MLC LLM</strong></td><td>Compiler that runs models on many devices</td><td>Phones, laptops, many devices</td><td>GPU / CPU / mobile</td><td>MLC-compiled</td></tr>
 <tr><td><strong>KTransformers</strong></td><td>Large models on one GPU, with offloading</td><td>Big model, one GPU, some CPU help</td><td>NVIDIA GPU + CPU RAM</td><td>Safetensors</td></tr>
 <tr><td><strong>FreeToken / Colibrì</strong></td><td>Newer, smaller projects</td><td>Watch and test, not the default yet</td><td>Varies — check the project</td><td>Varies</td></tr>
+<tr><td><strong>Google Gemini (hosted)</strong></td><td>Google's hosted model via API — not local</td><td>Big hosted model, multimodal, long context</td><td>Google's servers (not your computer)</td><td>API, not a file — needs your own GEMINI_API_KEY</td></tr>
 </table></div>
 <p><strong>Key idea:</strong> Ollama, LM Studio, and Jan all sit on top of llama.cpp. Picking between them is a user-interface decision. Picking between Ollama and vLLM is an architecture decision.</p>
 <button type="button" class="big" id="compareChooserBtn">Use the Chooser to decide</button>
@@ -187,7 +188,7 @@ code{background:#eef3f6;border-radius:4px;padding:1px 5px}
 2. Start it — it normally listens on <code>http://localhost:11434</code>.<br>
 3. Pull a model, for example: <code>ollama pull llama3.2</code><br>
 4. Come back here and tap "Check my setup". Your real models will be listed above.</p>
-<div class="hint"><strong>Note:</strong> This page only talks to Ollama on your own computer. It does not send anything to Garland, to any website, or to any other server.</div>
+<div class="hint"><strong>Note:</strong> This page only talks to Ollama on your own computer. It does not send anything to Xgo, to any website, or to any other server.</div>
 </div>
 </section>
 
@@ -205,8 +206,8 @@ code{background:#eef3f6;border-radius:4px;padding:1px 5px}
 <div class="card">
 <h2>Help — how to use this guide</h2>
 <p>Tap a tab at the top: Home, The 5 layers, Engines, Compare, Chooser, My setup, Use cases, Help. On the Chooser, answer the three questions and tap "Find my engine". On My setup, tap "Check my setup" to see if Ollama is running on your own computer, and what models you really have.</p>
-<h3>Why Garland</h3>
-<p>Offline guide, one-off price, no subscription, no account, simple plain words, editable, yours to keep. This guide does <strong>not</strong> claim Garland beats Ollama, vLLM, SGLang, or any other engine on speed or scale. Those are far bigger systems, built by far bigger teams. Garland wins on being small, simple, readable, cheap, and yours.</p>
+<h3>Why Xgo</h3>
+<p>Offline guide, one-off price, no subscription, no account, simple plain words, editable, yours to keep. This guide does <strong>not</strong> claim Xgo beats Ollama, vLLM, SGLang, or any other engine on speed or scale. Those are far bigger systems, built by far bigger teams. Xgo wins on being small, simple, readable, cheap, and yours.</p>
 <h3>Honest limits</h3>
 <p>This guide explains engines. It does not include any model files. To run a model for real, use the My setup page to check your own Ollama server, or install the engine you choose on your own hardware. Speed depends on your hardware, your model, and your settings. Always check the engine's own docs before you install it.</p>
 <p>If you are in danger, call <strong>000</strong> in Australia. For mental health support, Lifeline <strong>13 11 14</strong>, Beyond Blue <strong>1300 22 4636</strong>. This app does not make a real call.</p>
@@ -214,7 +215,7 @@ code{background:#eef3f6;border-radius:4px;padding:1px 5px}
 </div>
 </section>
 </main>
-<footer>Garland Local AI Engines v1.3.0 &bull; US$49 one-off &bull; Bring your own Ollama model</footer>
+<footer>Xgo Local AI Engines v1.3.2 &bull; US$49 one-off &bull; Bring your own Ollama model</footer>
 </div>
 <script>
 var engines=[
@@ -229,7 +230,8 @@ var engines=[
 {name:"MLC LLM",tag:"One model, many devices",text:"A compiler that turns a model into a version that runs on phones, laptops, and many different GPUs and CPUs. Best when you need the same model on many different devices."},
 {name:"KTransformers",tag:"A big model on one GPU",text:"Runs a large model on one GPU by offloading part of it to CPU memory. It fits models that would not fit on the GPU alone, at the cost of some speed. Best for a big model on a single card."},
 {name:"FreeToken",tag:"Newer, smaller — watch and test",text:"A newer project in this space. It may suit a narrow job, but it is not yet the safe default for most people. Check its docs, its licence, and its recent activity before you depend on it."},
-{name:"Colibrì",tag:"Newer, smaller — watch and test",text:"A newer project in this space. Same advice as FreeToken: interesting to test, not yet the default. Start with a proven engine, then test a newer one side by side if you like."}
+{name:"Colibrì",tag:"Newer, smaller — watch and test",text:"A newer project in this space. Same advice as FreeToken: interesting to test, not yet the default. Start with a proven engine, then test a newer one side by side if you like."},
+{name:"Google Gemini (hosted)",tag:"The hosted option — not local",text:"Gemini is Google's hosted model, not a local engine — it runs on Google's servers, not your computer. It is listed here so you can compare: use Gemini (gemini-3.8-flash; pro option gemini-3-pro) when you want a big hosted model with multimodal input and long context. Live use needs your own GEMINI_API_KEY from Google AI Studio — see API.md. It needs the internet and your own key; the rest of this guide works offline."}
 ];
 function esc(s){
   return String(s==null?"":s).replace(/[&<>"']/g,function(c){

@@ -1,6 +1,12 @@
 {
   "api": {
     "api_key": "",
+    "gemini": {
+      "api_key": "",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta",
+      "model": "gemini-3.8-flash",
+      "pro_model": "gemini-3-pro"
+    },
     "llama_cpp_base_url": "http://localhost:8080",
     "lm_studio_base_url": "http://localhost:1234",
     "ollama_base_url": "http://localhost:11434",
@@ -17,6 +23,6 @@
   },
   "note": "Example settings only. No real keys, no real endpoints beyond localhost, no model files are included. Fill in your own values, and never share a key. The My setup page checks Ollama at http://localhost:11434/api/tags when you tap 'Check my setup' \u2014 if Ollama is not running, it says so.",
   "price_usd": 49,
-  "product": "Garland Local AI Engines",
-  "version": "1.3.0"
+  "product": "Xgo Local AI Engines",
+  "version": "1.3.2"
 }
